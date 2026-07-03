@@ -1,0 +1,1383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Computer Programming · Exam Command Center</title>
+<style>
+:root{
+  --bg:#0a0d16; --bg2:#0e1220; --panel:#121728; --panel2:#171d31; --panel3:#1c2440;
+  --border:#222a44; --border2:#33406a;
+  --text:#eaeefb; --muted:#98a2c2; --dim:#6b7699;
+  --acc:#7d9bff; --acc2:#5fe3cf; --acc3:#c08bff; --warn:#ffd166; --good:#5fd58a; --bad:#ff8a8a;
+  --kbg:rgba(125,155,255,.12); --code-bg:#0b0f1c;
+  --grad:linear-gradient(115deg,#7d9bff 0%,#c08bff 48%,#5fe3cf 100%);
+  --shadow:0 18px 50px -20px rgba(0,0,0,.75);
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f5f7fc; --bg2:#eef1f8; --panel:#ffffff; --panel2:#f7f9ff; --panel3:#eef2fc;
+  --border:#e0e5f2; --border2:#cbd3ea;
+  --text:#1a2138; --muted:#5a6484; --dim:#8b93ad;
+  --kbg:rgba(80,110,220,.10); --code-bg:#0d1424;
+  --shadow:0 16px 44px -22px rgba(40,60,120,.32);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.62;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 520px at 88% -8%,rgba(125,155,255,.10),transparent),
+                   radial-gradient(760px 520px at -8% 10%,rgba(95,227,207,.07),transparent);
+}
+:root[data-theme="light"] body{
+  background-image:radial-gradient(900px 520px at 88% -8%,rgba(125,155,255,.16),transparent),
+                   radial-gradient(760px 520px at -8% 10%,rgba(95,227,207,.12),transparent);
+}
+::selection{background:rgba(125,155,255,.34)}
+a{color:var(--acc);text-decoration:none}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:8px;border:3px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- Layout ---------- */
+.layout{display:grid;grid-template-columns:272px 1fr;min-height:100vh}
+.sidebar{
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+  background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border-right:1px solid var(--border);padding:22px 15px;z-index:20;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 18px}
+.brand .logo{
+  width:42px;height:42px;border-radius:12px;background:var(--grad);flex:0 0 auto;
+  display:grid;place-items:center;font-weight:800;color:#0a0d16;font-size:19px;
+  box-shadow:0 8px 22px -8px rgba(125,155,255,.8)
+}
+.brand h1{font-size:14.5px;font-weight:750;letter-spacing:.2px;line-height:1.25}
+.brand span{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:1px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{
+  display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;
+  color:var(--muted);font-size:13.5px;font-weight:520;transition:.15s;border:1px solid transparent
+}
+.nav a .ic{width:19px;text-align:center;opacity:.9;font-size:14px}
+.nav a:hover{background:var(--panel2);color:var(--text)}
+.nav a.active{background:var(--kbg);color:var(--text);border-color:var(--border2)}
+.nav a.active .ic{opacity:1}
+.nav .lbl{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim);margin:16px 12px 6px;font-weight:750}
+.side-foot{margin:18px 8px 4px;padding-top:16px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.theme-btn{background:var(--panel2);border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:7px 11px;font-size:12px;cursor:pointer;font-family:var(--sans);display:flex;align-items:center;gap:7px;transition:.15s}
+.theme-btn:hover{color:var(--text);border-color:var(--border2)}
+.countdown{font-size:11px;color:var(--dim)}
+
+.main{max-width:1120px;margin:0 auto;padding:44px 46px 140px;width:100%;min-width:0}
+section{scroll-margin-top:22px;margin-bottom:66px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.tag{
+  font-size:10.5px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--acc2);background:rgba(95,227,207,.10);padding:5px 11px;border-radius:20px;border:1px solid rgba(95,227,207,.22)
+}
+.tag.p1{color:var(--acc3);background:rgba(192,139,255,.10);border-color:rgba(192,139,255,.22)}
+.tag.p2{color:var(--acc);background:rgba(125,155,255,.10);border-color:rgba(125,155,255,.22)}
+.sec-title{font-size:30px;font-weight:800;letter-spacing:-.6px;margin:6px 0 6px;line-height:1.1}
+.sub{color:var(--muted);font-size:15px;max-width:70ch;margin-bottom:24px}
+
+/* ---------- Hero ---------- */
+.hero{
+  border:1px solid var(--border);border-radius:20px;padding:40px 40px 34px;position:relative;overflow:hidden;
+  background:linear-gradient(160deg,var(--panel2),var(--panel));box-shadow:var(--shadow);margin-bottom:34px
+}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 260px at 100% 0,rgba(192,139,255,.14),transparent);pointer-events:none}
+.hero .eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--acc2);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:40px;line-height:1.06;font-weight:850;letter-spacing:-1.2px;margin-bottom:14px;position:relative}
+.hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:16px;max-width:64ch;position:relative}
+.hero .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:7px;background:var(--panel3);border:1px solid var(--border);border-radius:11px;padding:9px 14px;font-size:13px;color:var(--text);font-weight:550}
+.pill b{color:var(--acc)}
+
+/* ---------- Cards ---------- */
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:22px;transition:.16s;min-width:0
+}
+.card:hover{border-color:var(--border2)}
+.card h3{font-size:16.5px;font-weight:720;margin-bottom:10px;display:flex;align-items:center;gap:9px;letter-spacing:-.2px}
+.card p{color:var(--muted);font-size:14px}
+.card ul{list-style:none;margin-top:4px}
+.card li{color:var(--muted);font-size:13.7px;padding:6px 0 6px 20px;position:relative;border-bottom:1px solid var(--border)}
+.card li:last-child{border-bottom:0}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--acc);font-size:11px;top:8px}
+.card li b{color:var(--text);font-weight:640}
+.dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 4px rgba(125,155,255,.08)}
+
+.badge{font-size:10px;font-weight:750;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-left:auto}
+.badge.dp{color:var(--acc2);background:rgba(95,227,207,.12)}
+.badge.opt{color:var(--acc3);background:rgba(192,139,255,.12)}
+.badge.np{color:var(--warn);background:rgba(255,209,102,.12)}
+.badge.bst{color:var(--acc);background:rgba(125,155,255,.14)}
+
+/* ---------- Code ---------- */
+code.inline,.k{font-family:var(--mono);font-size:.86em;background:var(--kbg);color:var(--acc);padding:1.5px 6px;border-radius:5px;font-weight:600;white-space:nowrap}
+.k{color:var(--acc2)}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:12px;padding:16px 18px;overflow-x:auto;margin:12px 0;position:relative}
+pre code{font-family:var(--mono);font-size:12.8px;line-height:1.7;color:#d7def5;display:block;white-space:pre}
+.tok-kw{color:#c08bff;font-weight:600}
+.tok-def{color:#7d9bff;font-weight:600}
+.tok-num{color:#5fe3cf}
+.tok-str{color:#9be89b}
+.tok-com{color:#5d6785;font-style:italic}
+.tok-bi{color:#ffd166}
+.copy{position:absolute;top:9px;right:9px;background:var(--panel2);border:1px solid var(--border);color:var(--dim);font-size:10.5px;padding:3px 9px;border-radius:7px;cursor:pointer;opacity:0;transition:.15s;font-family:var(--sans)}
+pre:hover .copy{opacity:1}
+.copy:hover{color:var(--text);border-color:var(--border2)}
+
+/* ---------- Notes ---------- */
+.note{border-radius:11px;padding:12px 15px 12px 15px;font-size:13.4px;color:var(--muted);border:1px solid var(--border);background:var(--panel2);margin-top:12px;line-height:1.6}
+.note .t{display:inline-block;font-weight:750;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;color:var(--acc);margin-right:8px;vertical-align:1px}
+.note.warn{border-color:rgba(255,209,102,.3);background:rgba(255,209,102,.06)}
+.note.warn .t{color:var(--warn)}
+.note.good{border-color:rgba(95,213,138,.3);background:rgba(95,213,138,.06)}
+.note.good .t{color:var(--good)}
+.note b{color:var(--text)}
+
+/* ---------- Study plan timeline ---------- */
+.timeline{display:grid;gap:0;margin-top:6px}
+.tl{display:grid;grid-template-columns:96px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--border)}
+.tl:last-child{border-bottom:0}
+.tl .when{font-weight:750;font-size:13px;color:var(--acc2)}
+.tl .when span{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-top:2px}
+.tl .what{color:var(--muted);font-size:14px}
+.tl .what b{color:var(--text)}
+
+/* ---------- Q&A ---------- */
+.qbar{display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:0 14px}
+.search input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:14px;padding:12px 0;font-family:var(--sans)}
+.search .ic{color:var(--dim)}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:8px 13px;border-radius:9px;border:1px solid var(--border);background:var(--panel);color:var(--muted);cursor:pointer;transition:.14s}
+.chip:hover{color:var(--text);border-color:var(--border2)}
+.chip.on{background:var(--kbg);color:var(--text);border-color:var(--border2)}
+.progress-wrap{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 16px;margin-bottom:18px}
+.pring{--p:0;width:44px;height:44px;border-radius:50%;flex:0 0 auto;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--border) 0);display:grid;place-items:center;position:relative}
+.pring::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--panel)}
+.pring b{position:relative;font-size:12px;font-weight:750;z-index:1}
+.progress-wrap .lbl{font-size:13.5px;color:var(--muted)}
+.progress-wrap .lbl b{color:var(--text)}
+.progress-wrap .reset{margin-left:auto;font-size:11.5px;color:var(--dim);cursor:pointer;background:none;border:0;font-family:var(--sans)}
+.progress-wrap .reset:hover{color:var(--bad)}
+
+.qa{border:1px solid var(--border);border-radius:13px;margin-bottom:10px;background:var(--panel);overflow:hidden;transition:.15s}
+.qa.done{border-color:rgba(95,213,138,.35)}
+.qa-q{display:flex;align-items:center;gap:13px;padding:16px 18px;cursor:pointer;user-select:none}
+.qa-q .num{width:26px;height:26px;flex:0 0 auto;border-radius:8px;background:var(--panel3);display:grid;place-items:center;font-size:12px;font-weight:750;color:var(--muted)}
+.qa.done .qa-q .num{background:rgba(95,213,138,.16);color:var(--good)}
+.qa-q .qt{flex:1;font-size:14.6px;font-weight:600;color:var(--text)}
+.qa-q .cat{font-size:9.5px;font-weight:750;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;border-radius:6px}
+.qa-q .chev{color:var(--dim);transition:.2s;font-size:13px}
+.qa.open .qa-q .chev{transform:rotate(90deg)}
+.qa-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.qa-a-in{padding:2px 18px 18px 57px;color:var(--muted);font-size:14px}
+.qa-a-in p{margin-bottom:9px}
+.qa-a-in b{color:var(--text)}
+.qa-mark{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:12.5px;color:var(--dim);cursor:pointer;background:var(--panel2);border:1px solid var(--border);padding:6px 12px;border-radius:8px;transition:.14s}
+.qa-mark:hover{border-color:var(--border2);color:var(--text)}
+.qa.done .qa-mark{color:var(--good);border-color:rgba(95,213,138,.3)}
+.cat.bst{color:var(--acc);background:rgba(125,155,255,.14)}
+.cat.opt{color:var(--acc3);background:rgba(192,139,255,.12)}
+.cat.dp{color:var(--acc2);background:rgba(95,227,207,.12)}
+.cat.np{color:var(--warn);background:rgba(255,209,102,.12)}
+
+/* ---------- NumPy viz ---------- */
+.np-fn{border:1px solid var(--border);border-radius:14px;margin-bottom:14px;background:var(--panel);overflow:hidden}
+.np-fn-head{display:flex;align-items:center;gap:12px;padding:15px 20px;background:var(--panel2);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.np-fn-head code{font-family:var(--mono);font-size:14px;color:var(--acc2);font-weight:600}
+.np-fn-head .desc{font-size:12.5px;color:var(--muted);margin-left:auto}
+.np-fn-body{padding:18px 20px}
+.viz{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:6px 0 14px;font-family:var(--mono)}
+.viz-cap{font-size:11px;color:var(--dim);margin-right:8px;min-width:54px;font-family:var(--sans)}
+.cell{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;font-size:12px;background:var(--panel3);border:1px solid var(--border);color:var(--muted)}
+.cell.hl{background:rgba(125,155,255,.16);border-color:rgba(125,155,255,.4);color:var(--acc)}
+.cell.hl2{background:rgba(95,227,207,.14);border-color:rgba(95,227,207,.38);color:var(--acc2)}
+.cell.hl3{background:rgba(192,139,255,.15);border-color:rgba(192,139,255,.4);color:var(--acc3)}
+.cell.dim{opacity:.4}
+.arrow{color:var(--dim);font-size:18px;margin:0 8px}
+.vcol{display:inline-flex;flex-direction:column;gap:4px}
+.vrow{display:flex;gap:4px}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:6px;margin-bottom:4px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab{padding:11px 17px;font-size:13.5px;font-weight:650;color:var(--muted);cursor:pointer;border-radius:9px 9px 0 0;border:1px solid transparent;border-bottom:0;position:relative;top:1px;transition:.14s}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);background:var(--panel);border-color:var(--border);border-bottom:1px solid var(--panel)}
+.tabpane{display:none;padding-top:20px;animation:fade .25s}
+.tabpane.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.step{display:flex;gap:14px;padding:9px 0}
+.step-n{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--grad);color:#0a0d16;display:grid;place-items:center;font-weight:800;font-size:12px}
+.step-c{color:var(--muted);font-size:14px;padding-top:2px}
+.step-c b{color:var(--text)}
+h4.mini{font-size:15px;margin:24px 0 2px;font-weight:720;color:var(--text);display:flex;align-items:center;gap:8px}
+h4.mini .n{font-size:11px;color:var(--dim);font-weight:600}
+
+/* ---------- Exam resource table ---------- */
+.rtable{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px;overflow:hidden;border-radius:12px;border:1px solid var(--border)}
+.rtable th{text-align:left;padding:12px 15px;background:var(--panel2);color:var(--dim);font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--border)}
+.rtable td{padding:12px 15px;border-bottom:1px solid var(--border);color:var(--muted);vertical-align:top}
+.rtable tr:last-child td{border-bottom:0}
+.rtable td b{color:var(--text)}
+.rtable .type{font-size:10px;font-weight:750;text-transform:uppercase;letter-spacing:.5px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.type.dp{color:var(--acc2);background:rgba(95,227,207,.12)}
+.type.sa{color:var(--acc3);background:rgba(192,139,255,.12)}
+.type.op{color:var(--warn);background:rgba(255,209,102,.12)}
+
+.task{background:var(--panel2);border:1px solid var(--border2);border-left:3px solid var(--acc3);border-radius:10px;padding:12px 16px;margin:20px 0 0;font-size:13.6px;color:var(--muted);line-height:1.6}
+.task .lab{display:inline-block;font-weight:750;font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc3);margin-right:8px;background:rgba(192,139,255,.12);padding:2px 8px;border-radius:5px}
+.task .src{float:right;font-size:10.5px;color:var(--dim);font-style:italic;font-weight:600}
+.task b{color:var(--text)}
+.task ol{margin:8px 0 2px 20px}
+.task li{padding:2px 0;font-size:13.2px}
+.callout{border-left:3px solid var(--acc);padding:4px 0 4px 16px;margin:16px 0;color:var(--muted);font-size:14px}
+.callout b{color:var(--text)}
+.eq{font-family:var(--mono);background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--acc2);font-size:13px;margin:10px 0;display:block;overflow-x:auto}
+
+.topbar{display:none}
+@media(max-width:880px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:-280px;width:272px;transition:.25s;box-shadow:var(--shadow)}
+  .sidebar.show{left:0}
+  .topbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:12px;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+  .burger{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:8px 12px;cursor:pointer;font-size:16px}
+  .main{padding:24px 18px 120px}
+  .g2,.g3{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .sec-title{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="burger" id="burger">☰</button>
+  <b style="font-size:14px">Exam Command Center</b>
+</div>
+
+<div class="layout">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="logo">λ</div>
+      <div><h1>Exam Command Center</h1><span>Computer Programming · final</span></div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="lbl">Get oriented</div>
+      <a href="#home" class="active"><span class="ic">◆</span> Overview &amp; Plan</a>
+      <a href="#guide"><span class="ic">◈</span> Study Guide</a>
+      <div class="lbl">Theory (written part)</div>
+      <a href="#theory"><span class="ic">?</span> 18 Exam Questions</a>
+      <a href="#cheatsheet"><span class="ic">✦</span> Theory Cheat-Sheet</a>
+      <div class="lbl">Coding (the two files)</div>
+      <a href="#numpy"><span class="ic">▦</span> NumPy Toolkit</a>
+      <a href="#syntax"><span class="ic">&#8250;_</span> Syntax Reference</a>
+      <a href="#patterns"><span class="ic">{ }</span> Code Patterns</a>
+      <a href="#exams"><span class="ic">▤</span> Solved Exams</a>
+    </nav>
+    <div class="side-foot">
+      <button class="theme-btn" id="themeBtn"><span id="themeIcon">☾</span> <span id="themeTxt">Dark</span></button>
+      <span class="countdown">Part 1 · Part 2</span>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <!-- ===== HERO / OVERVIEW ===== -->
+    <section id="home">
+      <div class="hero">
+        <div class="eyebrow">Everything, one page, built to code fast</div>
+        <h1>Pass the <span class="g">Computer Programming</span> exam.</h1>
+        <p>The theory answers, the NumPy tricks, and the exact code patterns lifted from every solved past exam — organized so you can practise <b style="color:var(--text)">writing working code under pressure</b>, not memorising trivia.</p>
+        <div class="pills">
+          <span class="pill">🐍 <b>2</b> Python files</span>
+          <span class="pill">📝 <b>2–3</b> theory questions</span>
+          <span class="pill">🎯 <b>1</b> optim + <b>1</b> DP/SA</span>
+          <span class="pill">✅ answers from <b>solved</b> exams</span>
+        </div>
+      </div>
+
+      <div class="sec-head"><span class="tag">Structure</span></div>
+      <h2 class="sec-title">How every exam is built</h2>
+      <p class="sub">Same skeleton every session. Know the skeleton and half the work is done before you read the prompt.</p>
+
+      <div class="grid g3" style="margin-bottom:26px">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--acc3)"></span> File 1 — <code class="inline">optim.py</code></h3>
+          <p style="margin-bottom:10px">Always present. Write a vectorised cost function <span class="k">f(x, …)</span>, then minimise it.</p>
+          <ul>
+            <li>Fill in a NumPy cost function (no <b>for</b> loops)</li>
+            <li>Call <span class="k">minimize(lambda x: f(x,…), x0)</span></li>
+            <li>Multi-restart loop, keep the best</li>
+            <li>Sometimes finite-difference gradient check</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--acc2)"></span> File 2 — <b>DP</b> or <b>SimAnn</b></h3>
+          <p style="margin-bottom:10px">Exactly one of these two. Recognise which in the first 30 seconds.</p>
+          <ul>
+            <li><b>DP:</b> "optimal / max / min / count / reconstruct path"</li>
+            <li><b>SimAnn:</b> "arrange / assign / colour / match / route"</li>
+            <li>DP → forward pass + <span class="k">pred/whence</span> backward pass</li>
+            <li>SimAnn → fill a problem class the engine drives</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--acc)"></span> Written — <code class="inline">theory.txt</code></h3>
+          <p style="margin-bottom:10px">2–3 short questions drawn from a fixed pool of ~18. Every one is answered in this app.</p>
+          <ul>
+            <li>BST · Optimization · DP · NumPy</li>
+            <li>Conceptual — no code required</li>
+            <li>Score marks with the <b>exact</b> phrasing</li>
+            <li>See <a href="#theory">the 18 questions →</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🗓️ Final-week study plan</h3>
+        <div class="timeline">
+          <div class="tl"><div class="when">Day 1–2<span>Theory lock-in</span></div><div class="what">Read all <a href="#theory">18 theory answers</a> and mark each reviewed. Re-read the <a href="#cheatsheet">cheat-sheet</a> until you can recite the BST deletion cases and the view-vs-copy rule cold.</div></div>
+          <div class="tl"><div class="when">Day 3<span>NumPy fluency</span></div><div class="what">Drill the <a href="#numpy">NumPy toolkit</a> until slicing, <span class="k">reshape</span>, <span class="k">argsort</span>, broadcasting and boolean masks are automatic. These are the difference between finishing and not.</div></div>
+          <div class="tl"><div class="when">Day 4<span>Patterns from memory</span></div><div class="what">Type out the <a href="#patterns">optim, DP and SimAnn skeletons</a> from scratch — no copy-paste. If you can reproduce them blind, the coding files are a formality.</div></div>
+          <div class="tl"><div class="when">Day 5<span>Full mock</span></div><div class="what">Open a <a href="#exams">solved past exam</a>, cover the solution, and solve it timed. Then diff against the model answer. Repeat with a second exam.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== STUDY GUIDE (cp.pdf) ===== -->
+    <section id="guide">
+      <div class="sec-head"><span class="tag p1">The big picture</span></div>
+      <h2 class="sec-title">Study guide — the three engines</h2>
+      <p class="sub">Distilled from the course overview. One analogy ties it all together: you are looking for the lowest valley in a mountain range.</p>
+
+      <div class="grid g3" style="margin-bottom:22px">
+        <div class="card">
+          <h3>🧭 Greedy</h3>
+          <p>Follow the steepest downhill slope blindly until you hit any dip. <b style="color:var(--text)">Fast, but gets stuck</b> in the first local minimum. This is SimAnn with <span class="k">β → ∞</span>.</p>
+        </div>
+        <div class="card">
+          <h3>🚁 Simulated Annealing</h3>
+          <p>A restless drone over the terrain. <b style="color:var(--text)">Hot = big random jumps</b> (escapes small valleys); as it cools it settles into the deepest one. Exploration → exploitation.</p>
+        </div>
+        <div class="card">
+          <h3>🗺️ Dynamic Programming</h3>
+          <p>A perfect itinerary computed beforehand. Guarantee the optimum to every sub-point and <b style="color:var(--text)">the whole path is optimal</b> — no wasted exploration.</p>
+        </div>
+      </div>
+
+      <h4 class="mini"><span class="n">I</span> Gradient Descent — first-order continuous optimisation</h4>
+      <p class="sub" style="margin:6px 0 10px">Iteratively move opposite the gradient (steepest descent). Relies <b>only</b> on the gradient ∇f.</p>
+      <span class="eq">x&#8342;&#8330;&#8321; = x&#8342; − α·∇f(x&#8342;)   ·   descent direction p&#8342; = −∇f(x&#8342;)   ·   stop when ‖∇f‖ ≈ 0</span>
+      <div class="note"><span class="t">Adaptation</span>To upgrade to <b>Newton's method</b>, swap the direction for <span class="k">p = −(∇²f)⁻¹ ∇f</span> — it folds in the Hessian (curvature). That is exactly why <span class="k">scipy.minimize</span> (quasi-Newton) beats a fixed-step gradient descent.</div>
+
+      <h4 class="mini"><span class="n">II</span> Simulated Annealing &amp; MCMC — stochastic optimisation</h4>
+      <p class="sub" style="margin:6px 0 10px">SA minimises a cost <span class="k">c(x)</span> by sampling a Boltzmann distribution <span class="k">P_T(x) ∝ exp(−c(x)/T)</span> with a cooling schedule.</p>
+      <div class="grid g2">
+        <div class="card"><h3 style="font-size:14.5px">Metropolis–Hastings step</h3>
+        <ul>
+          <li><b>Propose</b> a nearby move <span class="k">x → x′</span></li>
+          <li><b>Accept</b> with prob <span class="k">min(1, exp(−β·Δc))</span></li>
+          <li>Needs no normalisation constant Z</li>
+          <li><b>Detailed balance</b> ⇒ converges to Boltzmann</li>
+        </ul></div>
+        <div class="card"><h3 style="font-size:14.5px">The annealing loop</h3>
+        <ul>
+          <li>β schedule: <span class="k">β₀≈0</span> (hot) → <span class="k">β_L=∞</span> (greedy)</li>
+          <li>For each β: run <span class="k">mcmc_steps</span> M-H moves</li>
+          <li>Δc ≤ 0 → always accept; Δc &gt; 0 → prob. accept</li>
+          <li>Track <span class="k">best</span> config seen; final β=∞ = greedy polish</li>
+        </ul></div>
+      </div>
+      <div class="note good"><span class="t">TSP move</span>Represent a route as a permutation. The classic move is <b>2-opt</b> (reverse a segment). The cost delta is <span class="k">O(1)</span> — only the 4 touched edges change. This "cheap Δc" is the whole reason SA is fast; compute it directly, never recompute the full cost.</div>
+
+      <h4 class="mini"><span class="n">III</span> Dynamic Programming — exact combinatorial optimisation</h4>
+      <p class="sub" style="margin:6px 0 10px">Needs <b>optimal substructure</b> (optimum built from sub-optima) + <b>overlapping subproblems</b> (same sub-problems recur, so we memoise).</p>
+      <div class="grid g3">
+        <div class="card"><h3 style="font-size:14px">Rod cutting</h3><p><span class="eq" style="font-size:11.5px;margin:0">r&#8331; = max&#7522;(p&#7522; + r&#8331;₋&#7522;)</span><span style="display:block;margin-top:8px;font-size:13px">Maximise revenue. <span class="k">whence[j]</span> = first cut → backtrack the cuts. O(n²).</span></p></div>
+        <div class="card"><h3 style="font-size:14px">Seam carving</h3><p><span class="eq" style="font-size:11px;margin:0">c[i,j]=g[i,j]+min(3 above)</span><span style="display:block;margin-top:8px;font-size:13px">Min-energy path down an image. <span class="k">whence</span> ∈ {−1,0,1} = column shift. Vectorise rows with broadcasting + <span class="k">argmin</span>.</span></p></div>
+        <div class="card"><h3 style="font-size:14px">Floyd–Warshall</h3><p><span class="eq" style="font-size:10.5px;margin:0">r[i,j]=min(r[i,j], r[i,k]+r[k,j])</span><span style="display:block;margin-top:8px;font-size:13px">All-pairs shortest paths. Loop intermediate <span class="k">k</span>; <span class="k">pred</span> reconstructs paths. Broadcast over (i,j).</span></p></div>
+      </div>
+      <div class="note"><span class="t">The two-pass shape</span><b>Forward pass</b> fills the cost table + a <span class="k">whence/pred</span> decision table. <b>Backward pass</b> walks the decisions from the end to rebuild the actual solution. Almost every DP exam problem is this exact shape — see <a href="#patterns">Code Patterns</a>.</div>
+    </section>
+
+    <!-- ===== 18 QUESTIONS ===== -->
+    <section id="theory">
+      <div class="sec-head"><span class="tag p2">Part 1 · Written</span></div>
+      <h2 class="sec-title">The 18 exam questions</h2>
+      <p class="sub">The written part is drawn from exactly this pool. Reveal each model answer, mark it reviewed — your progress is saved in this browser.</p>
+      <div class="qbar">
+        <div class="search"><span class="ic">⌕</span><input id="qsearch" placeholder="Filter… e.g. 'transplant', 'view', 'annealing', 'closure'"></div>
+      </div>
+      <div class="filters" style="margin-bottom:16px">
+        <button class="chip on" data-f="all">All 18</button>
+        <button class="chip" data-f="bst">BST</button>
+        <button class="chip" data-f="opt">Optimization</button>
+        <button class="chip" data-f="dp">Dynamic Programming</button>
+        <button class="chip" data-f="np">Python / NumPy</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="pring" id="pring"><b id="pringTxt">0%</b></div>
+        <div class="lbl">Reviewed <b id="progCount">0</b> of <b>18</b> questions</div>
+        <button class="reset" id="progReset">reset progress</button>
+      </div>
+      <div id="qaList"></div>
+    </section>
+
+    <!-- ===== CHEAT SHEET ===== -->
+    <section id="cheatsheet">
+      <div class="sec-head"><span class="tag p2">Part 1 · Written</span></div>
+      <h2 class="sec-title">Theory cheat-sheet</h2>
+      <p class="sub">The four topics that generate every question, compressed to the phrasing that scores marks.</p>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3><span class="dot" style="background:var(--acc)"></span> 1 · Binary Search Tree <span class="badge bst">structures</span></h3>
+        <ul>
+          <li><b>Invariant:</b> <span class="k">Left &lt; Node &lt; Right</span> — every key in the left subtree is smaller, every key on the right larger. Navigate via <span class="k">left</span>, <span class="k">right</span>, <span class="k">parent</span>.</li>
+          <li><b>Search:</b> not automatic — traverse. equal → found; smaller → left; larger → right; hit <span class="k">None</span> → absent. Cost <b>O(h)</b>.</li>
+          <li><b>Minimum:</b> go left until <span class="k">node.left is None</span>. <b>O(1) case:</b> the sub-tree root has no left child → it <i>is</i> the min.</li>
+          <li><b>Deletion:</b> leaf (best, O(1), null the parent pointer) → one child (splice child up) → two children (find <b>successor</b> = min of right subtree, swap, delete successor).</li>
+          <li><b>transplant(u,v):</b> replaces subtree u with v and fixes <span class="k">u.parent</span>'s link + <span class="k">v.parent</span>. Manual pointer-setting risks forgetting <span class="k">v.parent</span> or the root case → broken tree.</li>
+          <li><b>Worth it?</b> O(log n) search/successor vs O(n) list — only worth it if you need <b>frequent lookups + order operations</b>. Static data → sorted array + binary search is leaner.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3><span class="dot" style="background:var(--acc3)"></span> 2 · Continuous &amp; Stochastic Optimization <span class="badge opt">optim</span></h3>
+        <ul>
+          <li><b>Why <span class="k">minimize</span> beats our GD:</b> it is quasi-Newton — uses/approximates the <b>Hessian</b> (curvature) for big well-aimed steps + <b>line search</b> for the step size. Our GD used a fixed learning rate, no curvature → zig-zags.</li>
+          <li><b>Local-min condition:</b> <span class="k">∇f(x*) = 0</span>. First-order methods exploit it by moving along <span class="k">−∇f</span>; the update stalls at the minimum → stop when <span class="k">‖∇f‖ &lt; ε</span>.</li>
+          <li><b>No universal temperature:</b> the right scale depends on the magnitude of <span class="k">Δc</span> in <i>this</i> problem. Find β by trial: run MCMC at fixed β, watch the acceptance rate. Low β = hot/explores, high β = cold/greedy.</li>
+          <li><b>Detailed balance:</b> <span class="k">π(x)·P(x→y) = π(y)·P(y→x)</span>. Guarantees π is the stationary distribution; dividing the two sides gives the Metropolis ratio <span class="k">min(1, π(y)/π(x))</span>.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3><span class="dot" style="background:var(--acc2)"></span> 3 · Dynamic Programming <span class="badge dp">DP</span></h3>
+        <ul>
+          <li><b>Two required properties:</b> optimal substructure (optimum built from sub-optima) + overlapping subproblems (same small problems recur).</li>
+          <li><b>Top-down (memoization):</b> recursive, only solves needed subproblems, natural to write, needs a <span class="k">memo</span>. <b>Bottom-up (tabulation):</b> iterative, fills a table in order, no recursion overhead — complexity is <b>more apparent</b> (loop bounds show it).</li>
+          <li><b>Vectorise every loop?</b> No. DP has data dependencies (<span class="k">dp[j]</span> needs earlier <span class="k">dp[i]</span>). The inner choice can sometimes vectorise; the outer subproblem loop generally cannot.</li>
+          <li><b>Two implementations, different answers?</b> Yes — with ties (multiple optimal paths). Neither is sub-optimal; both are global optima. A correct DP is <b>never</b> sub-optimal.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span class="dot" style="background:var(--warn)"></span> 4 · Python vs NumPy — memory, views, closures <span class="badge np">numpy</span></h3>
+        <ul>
+          <li><b>list vs ndarray:</b> a list stores <b>pointers</b> to scattered Python objects (mixed types OK, slow, cache-misses). An <span class="k">ndarray</span> is a <b>contiguous</b> block of one fixed type — dense, cache-friendly, SIMD-vectorizable. Flexibility traded for 10–100× speed + memory.</li>
+          <li><b>view vs copy:</b> slicing <span class="k">z = x[::2]</span> is a <b>view</b> (shared buffer — editing z edits x; check <span class="k">z.base is x</span>). Fancy indexing <span class="k">y = x[[1,3]]</span> is a <b>copy</b> (independent). Classic Q4/Q17.</li>
+          <li><b>closure:</b> a function that remembers variables from its enclosing scope after that scope returns. Used to "freeze" params into a cost function for <span class="k">minimize</span>. Create one inline with <span class="k">lambda</span>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== NUMPY TOOLKIT ===== -->
+    <section id="numpy">
+      <div class="sec-head"><span class="tag">Part 2 · Coding</span></div>
+      <h2 class="sec-title">NumPy toolkit</h2>
+      <p class="sub">The handful of operations behind every coding file — each with a picture of what it does and where it shows up. Make these automatic and the exam gets a lot shorter.</p>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>np.arange · np.linspace</code><span class="desc">build 1-D ranges</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">arange(6)</span>
+            <div class="cell hl">0</div><div class="cell hl">1</div><div class="cell hl">2</div><div class="cell hl">3</div><div class="cell hl">4</div><div class="cell hl">5</div></div>
+          <div class="viz"><span class="viz-cap">linspace(0,1,5)</span>
+            <div class="cell hl2">0.0</div><div class="cell hl2">.25</div><div class="cell hl2">.5</div><div class="cell hl2">.75</div><div class="cell hl2">1.0</div></div>
+          <pre><code class="py">np.arange(6)          # [0 1 2 3 4 5]      step-based, like range()
+np.linspace(0, 1, 5)  # [0 .25 .5 .75 1]   n points INCLUDING both endpoints
+t = np.linspace(-1, 1, 100)   # sample a landscape around a minimiser</code></pre>
+          <div class="note"><span class="t">Use case</span><span class="k">arange</span> for indices/counts; <span class="k">linspace</span> when you need an <b>exact number</b> of evenly-spaced samples (time grids, β-schedules, plots).</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>x[1::2]  →  a VIEW</code><span class="desc">shared memory · editing it edits x</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">x</span>
+            <div class="cell">0</div><div class="cell hl">1</div><div class="cell dim">2</div><div class="cell hl">3</div><div class="cell dim">4</div><div class="cell hl">5</div>
+            <span class="arrow">→</span><span class="viz-cap">z=x[1::2]</span>
+            <div class="cell hl">1</div><div class="cell hl">3</div><div class="cell hl">5</div></div>
+          <pre><code class="py">x = np.arange(6)
+z = x[1::2]        # VIEW: [1 3 5] — same buffer as x
+z[0] = 99          # this ALSO changes x[1]  ->  x = [0 99 2 3 4 5]
+z.base is x        # True     (or np.shares_memory(x, z))
+x[:, k]            # a whole column of a 2-D array — also a view</code></pre>
+          <div class="note warn"><span class="t">Exam trap · Q4/Q17</span>Slicing shares memory. Mutating the slice mutates the original — that is the entire point of the question.</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>x[[1,3,5]]  →  a COPY</code><span class="desc">fancy indexing · independent</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">x</span>
+            <div class="cell">0</div><div class="cell hl3">1</div><div class="cell dim">2</div><div class="cell hl3">3</div><div class="cell dim">4</div><div class="cell hl3">5</div>
+            <span class="arrow">⇒</span><span class="viz-cap">y (new)</span>
+            <div class="cell hl3">1</div><div class="cell hl3">3</div><div class="cell hl3">5</div></div>
+          <pre><code class="py">y = x[[1,3,5]]     # COPY: integer-array (fancy) indexing duplicates data
+y[0] = 99          # x is UNCHANGED
+# gather one value per row:  dist[np.arange(n), assign]
+cost = np.sum(dist[np.arange(n), assign])   # total matching cost, one line</code></pre>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>reshape · [:,None]</code><span class="desc">change shape (no copy) — sets up broadcasting</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">arange(6)</span>
+            <div class="cell hl">0</div><div class="cell hl">1</div><div class="cell hl">2</div><div class="cell hl">3</div><div class="cell hl">4</div><div class="cell hl">5</div>
+            <span class="arrow">→</span><span class="viz-cap">.reshape(2,3)</span>
+            <div class="vcol"><div class="vrow"><div class="cell hl">0</div><div class="cell hl">1</div><div class="cell hl">2</div></div>
+            <div class="vrow"><div class="cell hl">3</div><div class="cell hl">4</div><div class="cell hl">5</div></div></div></div>
+          <pre><code class="py">a = np.arange(6).reshape(2, 3)     # 2 rows, 3 cols  (row-major fill)
+col = x.reshape(n, 1)              # column vector — same as x[:, None]
+# reshape to (n,1) turns a row into a column so it broadcasts against a row:</code></pre>
+          <div class="note"><span class="t">Use case</span><span class="k">x[:, None]</span> (shape n×1) minus <span class="k">x</span> (shape n) → an n×n matrix of all pairwise differences. This is the one-liner behind every distance matrix.</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>broadcasting</code><span class="desc">operate on mismatched shapes, element-wise</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">x[:,None]<br>(3×1)</span>
+            <div class="vcol"><div class="vrow"><div class="cell hl">0</div></div><div class="vrow"><div class="cell hl">1</div></div><div class="vrow"><div class="cell hl">2</div></div></div>
+            <span class="arrow">+</span><span class="viz-cap">x<br>(3)</span>
+            <div class="cell hl2">0</div><div class="cell hl2">1</div><div class="cell hl2">2</div>
+            <span class="arrow">=</span><span class="viz-cap">3×3</span>
+            <div class="vcol"><div class="vrow"><div class="cell">0</div><div class="cell">1</div><div class="cell">2</div></div>
+            <div class="vrow"><div class="cell">1</div><div class="cell">2</div><div class="cell">3</div></div>
+            <div class="vrow"><div class="cell">2</div><div class="cell">3</div><div class="cell">4</div></div></div></div>
+          <pre><code class="py"># distance matrix between n points (x,y) — the exam's favourite one-liner
+dist = np.sqrt((x - x.reshape(n,1))**2 + (y - y.reshape(n,1))**2)   # n x n
+# rule: dims align from the RIGHT; a dim of size 1 stretches to match</code></pre>
+          <div class="note good"><span class="t">Where it shows up</span>Distance matrices (K-medoids, matching, planar colouring), Floyd–Warshall's <span class="k">r[i,k]+r[k,j]</span> update, cost functions over whole arrays at once.</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>argsort · argmin · argmax</code><span class="desc">indices that sort / minimise</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">d</span>
+            <div class="cell">.5</div><div class="cell">.1</div><div class="cell">.9</div><div class="cell">.3</div>
+            <span class="arrow">→</span><span class="viz-cap">argsort(d)</span>
+            <div class="cell hl2">1</div><div class="cell hl2">3</div><div class="cell hl2">0</div><div class="cell hl2">2</div></div>
+          <pre><code class="py">order = np.argsort(d)        # INDICES that would sort d ascending -> [1 3 0 2]
+closest = np.argsort(dist[i])[1:k+1]   # k nearest neighbours of point i (skip self)
+j = np.argmin(row)          # index of the smallest element (DP: best predecessor)
+assign = np.argmin(dist[:, centr], axis=1)   # nearest centroid per point</code></pre>
+          <div class="note"><span class="t">Use case</span>Building k-nearest-neighbour graphs (planar colouring), picking the best DP transition (<span class="k">argmin</span> over candidate costs), assigning points to centroids (K-medoids).</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>boolean masks</code><span class="desc">filter &amp; conditional update</span></div>
+        <div class="np-fn-body">
+          <div class="viz"><span class="viz-cap">dp[i]</span>
+            <div class="cell">3</div><div class="cell">1</div><div class="cell">2</div><div class="cell">0</div>
+            <span class="arrow">≥2?</span><span class="viz-cap">mask</span>
+            <div class="cell hl">T</div><div class="cell dim">F</div><div class="cell hl">T</div><div class="cell dim">F</div>
+            <span class="arrow">→</span><span class="viz-cap">dp[i][mask]</span>
+            <div class="cell hl">3</div><div class="cell hl">2</div></div>
+          <pre><code class="py">feasible = dp[i] >= costs[l-1]      # boolean array, same shape
+dp[i][feasible]                    # keep only feasible entries
+to_update = r_new < r              # Floyd-Warshall: which pairs improved
+r[to_update] = r_new[to_update]    # update only those, no loop
+plt.plot(x[colors==c], y[colors==c], 'o')   # plot only class-c points</code></pre>
+          <div class="note"><span class="t">Use case</span>Vectorised DP transitions, filtered Floyd–Warshall updates, plotting one colour class, counting with <span class="k">mask.sum()</span>.</div>
+        </div>
+      </div>
+
+      <div class="np-fn">
+        <div class="np-fn-head"><code>in-place · dtype · random</code><span class="desc">the small stuff that breaks tests</span></div>
+        <div class="np-fn-body">
+          <pre><code class="py">r = np.zeros(n+1, dtype=bool)      # exam demands exact dtype — bool / int / float
+whence = -np.ones(n+1, dtype=int)  # sentinel -1, integer index table
+self.route[:] = np.random.permutation(n)   # [:] edits IN PLACE (keeps the array)
+np.random.seed(12345)              # reproducibility — set before sampling
+np.random.rand(n)                  # uniform [0,1)      | randint(1, n) -> 1..n-1
+np.random.choice(c, n)             # n samples from 0..c-1</code></pre>
+          <div class="note warn"><span class="t">Two silent killers</span><b>1.</b> <span class="k">self.x = ...</span> rebinds; <span class="k">self.x[:] = ...</span> mutates. The engine's <span class="k">copy()</span> relies on mutation — use <span class="k">[:]</span>. <b>2.</b> Wrong <span class="k">dtype</span> fails the assert even when the maths is right.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SYNTAX REFERENCE ===== -->
+    <section id="syntax">
+      <div class="sec-head"><span class="tag">Part 2 · Coding</span></div>
+      <h2 class="sec-title">Syntax reference</h2>
+      <p class="sub">The plain-Python constructs the coding files lean on. No theory — just the shapes you type.</p>
+
+      <!-- ===== DEEP DIVE: LAMBDA ===== -->
+      <div class="card" style="margin-bottom:18px;border-color:var(--border2)">
+        <h3><span class="dot" style="background:var(--acc3)"></span> Deep dive — lambda functions (this shows up in <i>every</i> optim.py)</h3>
+        <p style="margin-bottom:14px">A <b>lambda</b> is just a tiny function written on one line, with no name. These two definitions are <b>identical</b>:</p>
+        <pre><code class="py"># the normal way                         # the lambda way
+def g(x):                                 g = lambda x: x**2 + 1
+    return x**2 + 1
+
+g(3)   # -> 10                            g(3)   # -> 10</code></pre>
+        <p style="margin:14px 0 6px"><b>Anatomy:</b> <code class="inline">lambda &lt;args&gt;: &lt;expression&gt;</code>. The part after the colon is <b>automatically returned</b> — there is no <span class="k">return</span> keyword, and the body must be a single expression (no statements, no loops, no <span class="k">if:</span> blocks — a conditional <i>expression</i> <span class="k">a if cond else b</span> is fine).</p>
+        <pre><code class="py">lambda x: x**2                 # one argument
+lambda x, y: x + y             # two arguments
+lambda: np.random.rand()      # zero arguments
+lambda x: -f(x)               # negate an existing function (turn min into max)</code></pre>
+
+        <h4 class="mini" style="margin-top:20px">Why the exam needs it: <code class="inline">minimize</code> only accepts a function of ONE argument</h4>
+        <p style="margin:6px 0 8px"><span class="k">scipy.optimize.minimize(fun, x0)</span> calls <span class="k">fun(x)</span> with a <b>single</b> vector <span class="k">x</span>. But your cost function almost always needs <b>extra fixed data</b> too — a coupling <span class="k">J</span>, the training set, the observations. The lambda is the adapter: it exposes just <span class="k">x</span> to the optimiser while <b>freezing</b> the extra arguments.</p>
+        <pre><code class="py"># your cost needs TWO things: the variable x AND the fixed data J
+def f(x, J):
+    return 0.25*np.sum(x**4) + np.sum(J * x[:-1] * x[1:])
+
+# minimize wants a 1-arg function. Wrap it: x stays free, J is frozen in.
+sol = minimize(lambda x: f(x, J), x0)
+#              └──────┬──────┘
+#     "a function of x alone that calls f(x, J) with the current J"</code></pre>
+        <div class="note"><span class="t">This IS a closure</span>The lambda "remembers" the variable <span class="k">J</span> from the surrounding code — that captured-variable behaviour is what makes it a <b>closure</b>. Same idea, longhand:
+        <pre style="margin-top:9px"><code class="py">def make_cost(J):
+    def cost(x):        # cost "closes over" J
+        return f(x, J)
+    return cost
+sol = minimize(make_cost(J), x0)   # equivalent to the lambda above</code></pre></div>
+
+        <h4 class="mini" style="margin-top:20px">The standard optim.py trick: pack all parameters into one vector <code class="inline">z</code></h4>
+        <p style="margin:6px 0 8px">When you must optimise several groups of parameters at once (position + velocity + acceleration, or weights + bias), you <b>stack them into one array <span class="k">z</span></b>, slice them back apart inside the cost, and let the lambda hand <span class="k">z</span> to <span class="k">minimize</span>. Straight from the 2022 <i>fit-trajectory</i> and 2023 <i>tanh-fit</i> exams:</p>
+        <pre><code class="py"># 2023-12-13 exam — fit weights w and bias b of a tanh model
+def fit_error(z, x_train, y_train):
+    w = z[:-1]                 # unpack: all but last entry are the weights
+    b = z[-1]                  #         last entry is the bias
+    num_points = x_train.shape[0]
+    y_pred = np.array([f(x_train[i,:], w, b) for i in range(num_points)])
+    return np.sum((y_pred - y_train)**2) / num_points   # mean squared error
+
+z0 = np.zeros(n+1)             # ONE vector holding w (n entries) + b (1 entry)
+z0[:-1] = w0
+z0[-1]  = b0
+sol   = minimize(lambda z: fit_error(z, x_train, y_train), z0)  # freeze the data
+w_opt = sol.x[:-1]            # unpack the answer the same way
+b_opt = sol.x[-1]</code></pre>
+        <pre><code class="py"># 2022-12-14 exam — fit initial position, velocity, acceleration (3 vectors of 3)
+def fit_error_z(z, t_obs, x_obs):
+    return fit_error(z[:3], z[3:6], z[6:], t_obs, x_obs)   # slice z into 3 groups
+
+z0  = np.hstack((x_init_guess, v_guess, a_guess))   # stack the 3 guesses into one z
+res = minimize(lambda z: fit_error_z(z, t_obs, x_obs), z0)
+print(f"final fit error = {res.fun}")
+x_init_min, v_min, a_min = res.x[:3], res.x[3:6], res.x[6:]   # unpack the result</code></pre>
+        <div class="note good"><span class="t">Recipe to memorise</span><b>1.</b> Write <span class="k">cost(z, …data…)</span> that unpacks <span class="k">z</span> with slices. <b>2.</b> Build one <span class="k">z0</span> with <span class="k">np.hstack</span> (or index assignment). <b>3.</b> <span class="k">minimize(lambda z: cost(z, data), z0)</span>. <b>4.</b> Unpack <span class="k">sol.x</span> the same way you unpacked <span class="k">z</span>.</div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <h3>Lambdas — quick shapes</h3>
+          <pre><code class="py">minimize(lambda x: f(x, J), x0)   # freeze J into a 1-arg cost
+minimize(lambda z: cost(z, data), z0)   # freeze extra data
+key = lambda p: dist[p]           # tiny throwaway function
+# rule: body is a single expression, auto-returned, no `return` word</code></pre>
+        </div>
+        <div class="card">
+          <h3>Loops &amp; ranges</h3>
+          <pre><code class="py">for j in range(1, n):             # 1..n-1
+    for i in range(max(0, j-K), j):   # clamp lower bound to 0
+        ...
+for i, v in enumerate(seq): ...   # index + value
+path.reverse()                    # in place  |  path[::-1] makes a copy</code></pre>
+        </div>
+        <div class="card">
+          <h3>Tuples, swap, unpack</h3>
+          <pre><code class="py">move = (i, new_col)               # moves are lightweight tuples
+i, new_col = move                 # unpack
+a[j1], a[j2] = a[j2], a[j1]       # swap two entries, no temp var
+return r[-1], whence              # return a tuple (breakable?, table)</code></pre>
+        </div>
+        <div class="card">
+          <h3>Dicts, sets, comprehensions</h3>
+          <pre><code class="py">dictionary = set(words)           # O(1) membership: s[j:i] in dictionary
+neighbors = {i: [] for i in range(n)}   # adjacency lists
+memo = {}                          # (i,j) -> result   for top-down DP
+[len(w) for w in words]           # list comprehension</code></pre>
+        </div>
+        <div class="card">
+          <h3>Slicing strings &amp; lists</h3>
+          <pre><code class="py">s[j:i]        # substring from j up to (not incl.) i
+s[:k]         # first k     s[k:]  rest     s[-1]  last
+r[1:]         # drop first  r[:-1]  drop last
+" ".join(parts)               # glue with spaces</code></pre>
+        </div>
+        <div class="card">
+          <h3>Classes (the SA contract)</h3>
+          <pre><code class="py">class Problem:
+    def __init__(self, n, seed=None):
+        if seed is not None: np.random.seed(seed)
+        self.n = n
+    def copy(self): return deepcopy(self)   # from copy import deepcopy
+    def __repr__(self): return f"Problem(n={self.n})"</code></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h3>Argument checks &amp; errors <span class="badge bst">common Task 1</span></h3>
+        <pre><code class="py"># exams frequently open with "validate the constructor arguments":
+if not (isinstance(n, int) and n > 0):
+    raise Exception("n must be a positive integer")
+if not (int(np.sqrt(n)) == np.sqrt(n)):     # n is a perfect square
+    raise Exception("n must be a perfect square")
+if not (isinstance(c, int) and 2 <= c <= 5):
+    raise Exception("c must be an integer between 2 and 5")</code></pre>
+      </div>
+    </section>
+
+    <!-- ===== CODE PATTERNS ===== -->
+    <section id="patterns">
+      <div class="sec-head"><span class="tag">Part 2 · Coding</span></div>
+      <h2 class="sec-title">Code patterns</h2>
+      <p class="sub">The three skeletons, lifted straight from solved past exams. If you can type these blind, File 2 is a formality. Switch tabs:</p>
+
+      <div class="tabs" id="patTabs">
+        <div class="tab on" data-t="optim">optim.py</div>
+        <div class="tab" data-t="dp">Dynamic Programming</div>
+        <div class="tab" data-t="sa">Simulated Annealing</div>
+      </div>
+
+      <!-- OPTIM -->
+      <div class="tabpane on" id="pane-optim">
+        <p class="sub" style="margin:2px 0 6px">Every snippet below is the <b>real solution code</b> from a past exam, shown next to that exam's own task. The recurring shape: write a vectorised cost, wrap it in a <span class="k">lambda</span>, minimise from a random start.</p>
+
+        <h4 class="mini"><span class="n">A ·</span> φ⁴ energy with couplings <span style="color:var(--dim);font-weight:500;font-size:12px">— optim.py</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2024-07-02</span> The function <b>f(x, J)</b> takes a vector <b>x</b> of size n≥2 and a vector <b>J</b> of size n−1.
+          <ol><li><b>Task 1:</b> complete <span class="k">f</span> so it returns <span class="k">0.25·Σxⁱ⁴ + Σ Jᵢ·xᵢ·xᵢ₊₁</span> (vectorised, no loops).</li>
+          <li><b>Task 2:</b> set a random initial configuration <span class="k">x0</span> (a single line).</li>
+          <li><b>Task 3:</b> run <span class="k">minimize</span> from several random starts and keep the best result.</li></ol></div>
+        <pre><code class="py">import numpy as np
+from scipy.optimize import minimize
+
+## In this function `f` the argument `x` is
+## supposed to be a vector of some arbitrary size n>=2,
+## and J a vector of size n-1 (one less than x).
+def f(x, J):
+    ## TASK 1
+    return 0.25*np.sum(x**4) + np.sum(J * x[:-1] * x[1:])
+
+n = 20
+np.random.seed(12345)
+J = 2 * np.random.rand(n-1) - 1
+
+## TASK 3
+tests = 20
+bestval = np.inf
+bestx = None
+for i in range(tests):
+    x0 = np.random.rand(n) ## TASK 2 is just this one line
+    sol = minimize(lambda x: f(x, J), x0)
+    if sol.fun < bestval:
+        bestval = sol.fun
+        bestx = sol.x
+    print(f"trial {i} result = {sol.fun}")
+
+print(f"best val = {bestval}")
+print(f"config = {bestx}")</code></pre>
+        <div class="note good"><span class="t">Convexity question</span>If every restart lands on the <b>same</b> minimum, the problem is <b>convex</b> — the start doesn't matter. If different starts give different minima it's <b>non-convex</b> → that is exactly <i>why</i> you run restarts.</div>
+
+        <h4 class="mini"><span class="n">B ·</span> Fit a tanh model — weights + bias <span style="color:var(--dim);font-weight:500;font-size:12px">— optim.py</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2023-12-13</span> Model is <b>f(x, w, b) = tanh(w·x + b)</b>. Given noisy training data <span class="k">(x_train, y_train)</span>, recover w and b.
+          <ol><li><b>Task 1:</b> complete <span class="k">f</span>.</li>
+          <li><b>Task 2:</b> write the mean-square-error cost <span class="k">fit_error(z, …)</span>, where <b>z packs all params</b>: <span class="k">w = z[:-1]</span>, <span class="k">b = z[-1]</span>.</li>
+          <li><b>Task 3:</b> build the initial <span class="k">z0</span> from <span class="k">w0, b0</span> and minimise.</li></ol></div>
+        <pre><code class="py">## TASK 1
+def f(x, w, b):
+    assert len(w) == len(x)
+    return np.tanh(np.dot(w, x) + b)
+
+## Define a cost function (the mean square error)
+def fit_error(z, x_train, y_train):
+    ## TASK 2:
+    w = z[:-1]
+    b = z[-1]
+    num_points = x_train.shape[0]
+    y_pred = [f(x_train[i,:], w, b) for i in range(num_points)]
+    y_pred = np.array(y_pred)
+    return np.sum((y_pred - y_train)**2) / num_points
+
+## TASK 3
+z0 = np.zeros(n+1)
+z0[:-1] = w0
+z0[-1] = b0
+
+sol = minimize(lambda z: fit_error(z, x_train, y_train), z0)
+w_opt = sol.x[:-1]
+b_opt = sol.x[-1]</code></pre>
+        <div class="note"><span class="t">The z-packing trick</span>Several parameter groups → stack into one vector <span class="k">z</span>, slice them apart inside the cost, <span class="k">minimize(lambda z: cost(z, data), z0)</span>, then unpack <span class="k">sol.x</span> the same way. See the full walk-through on the <a href="#syntax">Syntax page</a>.</div>
+
+        <h4 class="mini"><span class="n">C ·</span> Fit a trajectory — position, velocity, acceleration <span style="color:var(--dim);font-weight:500;font-size:12px">— optim.py</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2022-12-14</span> Uniformly accelerated motion <b>x(t) = x₀ + v·t + ½·a·t²</b>. From noisy observations <span class="k">(t_obs, x_obs)</span> reconstruct the three 3-vectors x₀, v, a.
+          <ol><li><b>Task 1:</b> complete <span class="k">traj(t, x_init, v, a)</span>.</li>
+          <li><b>Task 2:</b> write <span class="k">squared_norm(x)</span>.</li>
+          <li><b>Task 3:</b> stack the three guesses into one <span class="k">z0</span> with <span class="k">np.hstack</span>, minimise, print the fit error.</li></ol></div>
+        <pre><code class="py"># TASK 1
+def traj(t, x_init, v, a):
+    return x_init + v * t + 0.5 * t**2 * a
+
+# TASK 2
+def squared_norm(x):
+    return np.dot(x, x)
+
+def fit_error(x_init, v, a, t_obs, x_obs):
+    n_obs = len(t_obs)
+    s = 0.0
+    for i in range(n_obs):
+        t = t_obs[i]
+        s += squared_norm(traj(t, x_init, v, a) - x_obs[i])
+    return s / n_obs
+
+def fit_error_z(z, t_obs, x_obs):
+    return fit_error(z[:3], z[3:6], z[6:], t_obs, x_obs)
+
+# TASK 3
+z0 = np.hstack((x_init_guess, v_guess, a_guess))
+res = minimize(lambda z: fit_error_z(z, t_obs, x_obs), z0)
+print(f"final fit error = {res.fun}")
+x_init_min, v_min, a_min = res.x[:3], res.x[3:6], res.x[6:]</code></pre>
+      </div>
+
+      <!-- DP -->
+      <div class="tabpane" id="pane-dp">
+        <div class="card" style="border-color:var(--border2);margin-bottom:18px">
+          <h3><span class="dot" style="background:var(--acc2)"></span> Deep dive — what is <code class="inline">whence</code> / <code class="inline">pred</code>?</h3>
+          <p style="margin-bottom:10px"><b>whence</b> is an old English word for <i>"from where"</i>. In DP it is the <b>decision table</b>: a second array, the <b>same shape</b> as your cost table <span class="k">dp</span>, that records — for each subproblem — <b>which choice produced its optimal value</b>, i.e. where you came from.</p>
+          <ul>
+            <li><b>Forward pass fills both.</b> The moment you set <span class="k">dp[j]</span> to a new best, you also write the winning predecessor into <span class="k">whence[j]</span> (or <span class="k">pred[j]</span> — same thing, different name).</li>
+            <li><b>Backward pass reads only whence.</b> Start at the end, repeatedly jump <span class="k">j = whence[j]</span> collecting choices, until you hit the sentinel — then <span class="k">reverse()</span>. That rebuilds the actual optimal solution.</li>
+            <li><b>Sentinel −1.</b> Initialise <span class="k">whence</span> to <span class="k">-1</span> everywhere. A −1 means "no predecessor / base case / unreachable". If the final entry is still −1, no solution exists.</li>
+          </ul>
+          <div class="note" style="margin-top:12px"><span class="t">Same idea, one name per problem</span><b>energy jumps:</b> <span class="k">pred[j]</span> = the platform you jumped <i>from</i> to reach j · <b>word break:</b> <span class="k">whence[i]</span> = the index where the last word ending at i <i>starts</i> · <b>subset sum:</b> <span class="k">whence[ss,j]</span> = index of the <i>last element</i> used to make sum ss · <b>seam carving / Floyd–Warshall:</b> the column-shift / predecessor node.</div>
+          <p style="margin-top:12px;font-size:13.5px;color:var(--muted)"><b style="color:var(--text)">Why keep it separate from dp?</b> <span class="k">dp</span> answers <i>"what is the best value?"</i>; <span class="k">whence</span> answers <i>"how do I rebuild the thing that achieves it?"</i> Without the breadcrumbs you would know the optimal cost but not the optimal sequence of choices.</p>
+        </div>
+
+        <p class="sub" style="margin:2px 0 10px">The four-step skeleton, then three <b>real exam problems</b> with their task text and the verbatim solution:</p>
+        <div class="step"><div class="step-n">1</div><div class="step-c"><b>Init the table</b> — <span class="k">-1</span> unreachable (energy), <span class="k">inf</span> min-cost, <span class="k">0</span> counting, <span class="k">bool</span> reachability. Init <span class="k">pred/whence</span> to <span class="k">-1</span>.</div></div>
+        <div class="step"><div class="step-n">2</div><div class="step-c"><b>Base case</b> — <span class="k">dp[0] = …</span> (or <span class="k">m[0,:] = True</span>).</div></div>
+        <div class="step"><div class="step-n">3</div><div class="step-c"><b>Forward pass</b> — for each <span class="k">j</span>, loop feasible predecessors <span class="k">i</span>, check feasibility, update <span class="k">dp[j]</span> and record <span class="k">pred[j]=i</span>.</div></div>
+        <div class="step"><div class="step-n">4</div><div class="step-c"><b>Backward pass</b> — if <span class="k">pred[-1]==-1</span> unreachable; else walk <span class="k">pred</span> back <span class="k">while j&gt;0</span> and reverse.</div></div>
+
+        <h4 class="mini"><span class="n">A ·</span> Platform / energy jumps <span style="color:var(--dim);font-weight:500;font-size:12px">— DP</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2025-12-16</span> You start on platform 0 with energy <span class="k">rewards[0]</span>. From platform i you may jump forward up to <b>K</b> platforms; a jump of length <b>l = j−i</b> costs <span class="k">costs[l-1]</span> and, on landing, adds <span class="k">rewards[j]</span>. A jump is allowed only if current energy ≥ its cost. Maximise the energy on the last platform, and reconstruct the path (empty if unreachable).
+          <ol><li><b>Task 1/2:</b> init <span class="k">dp</span> and the base case.</li>
+          <li><b>Task 3/4:</b> energy-feasibility check + the update.</li>
+          <li><b>Task 5/6:</b> add <span class="k">pred</span> and update it.</li>
+          <li><b>Task 7:</b> reconstruct the path — unreachable vs reachable.</li></ol></div>
+        <pre><code class="py">def max_energy_path(rewards, costs):
+    K = len(costs)
+    n = len(rewards)
+    dp = -np.ones(n)                  # TASK 1  (-1 = platform unreachable)
+    pred = -np.ones(n, dtype=int)     # TASK 5
+    dp[0] = rewards[0]                # TASK 2  BASE CASE
+
+    # FORWARD PASS
+    for j in range(1,n):
+        for i in range(max(0, j-K), j):
+            if dp[i] < costs[j-i-1]:  # TASK 3  not enough energy -> skip
+                continue
+            candidate = dp[i] - costs[j-i-1] + rewards[j]   # TASK 4
+            if candidate > dp[j]:
+                dp[j] = candidate
+                pred[j] = i           # TASK 6
+
+    # BACKWARD PASS  (TASK 7)
+    if pred[-1] == -1:                # CASE 1: unreachable
+        path = []
+        return path
+    j = n-1                           # CASE 2: reachable
+    path = [j]
+    while j > 0:
+        j = pred[j]
+        path.append(j)
+    path.reverse()
+    return path</code></pre>
+        <div class="note warn"><span class="t">The #1 bug</span>Feasibility is <span class="k">if dp[i] &lt; cost: continue</span> (skip the <i>infeasible</i> one). Point it the wrong way and every test fails. Cost index is <span class="k">costs[j-i-1]</span> — jump length <span class="k">l=j-i</span>, 0-indexed.</div>
+
+        <h4 class="mini"><span class="n">A′ ·</span> Vectorised forward pass — same problem <span style="color:var(--dim);font-weight:500;font-size:12px">— DP bonus</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2025-12-16 · adv</span> <b>Task A1:</b> a vectorised version of the forward pass is provided but contains bugs — find and fix them. Candidate predecessors are <span class="k">i = arange(max(0, j−K), j)</span>, jump lengths <span class="k">l = j−i</span>, feasibility <span class="k">dp[i] ≥ costs[l−1]</span>.</div>
+        <pre><code class="py">def max_energy_vec(rewards, costs):
+    K = len(costs)
+    n = len(rewards)
+    dp = -np.ones(n)
+    dp[0] = rewards[0]                       # BASE CASE
+    # FORWARD PASS
+    for j in range(1,n):
+        i = np.arange(max(0,j-K),j)          # possible predecessor candidates
+        l = j - i                            # jump lengths
+        feasible = dp[i] >= costs[l-1]       # boolean mask for energy feasibility
+        if feasible.sum() > 0:
+            dp[j] = np.max(dp[i][feasible] - costs[l-1][feasible]) + rewards[j]
+    return dp[-1]</code></pre>
+
+        <h4 class="mini"><span class="n">B ·</span> Word break — strings <span style="color:var(--dim);font-weight:500;font-size:12px">— DP</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2022-12-14</span> Given a string <b>s</b> and a <span class="k">set</span> <b>dictionary</b>, decide whether s can be cut into dictionary words; if so, return it with spaces inserted.
+          <ol><li><b>Task 1:</b> init <span class="k">r</span> (bool, n+1, with <span class="k">r[0]=True</span>) and <span class="k">whence</span> (int, n+1, all −1).</li>
+          <li><b>Task 3:</b> forward pass — the <span class="k">if</span> condition and the <span class="k">whence</span> update.</li>
+          <li><b>Task 2:</b> return <span class="k">(breakable?, whence)</span>.</li>
+          <li><b>Task 4/5:</b> detect not-breakable, then backward pass to recover word start positions.</li></ol></div>
+        <pre><code class="py"># FORWARD PASS
+def word_break(s, dictionary):
+    n = len(s)
+    if n == 0:
+        return True
+    # TASK 1: r bool array (n+1), r[0]=True ; whence int array (n+1) of -1
+    r = np.zeros(n+1, dtype=bool)
+    r[0] = True
+    whence = -np.ones(n+1, dtype=int)
+
+    # TASK 3: forward pass
+    for i in range(1, n+1):        # substrings s[:i]
+        for j in range(i):         # possible breaking points
+            if r[j] and (s[j:i] in dictionary):   # s[:j] breakable AND s[j:i] a word
+                r[i] = True
+                whence[i] = j      # the word ending at i starts at j
+                break
+    # TASK 2: (is the whole string breakable?, whence)
+    return r[-1], whence
+
+# BACKWARD PASS
+def add_spaces(s, whence):
+    n = len(s)
+    # TASK 4: not breakable -> the final whence entry is still -1
+    if whence[n] < 0:
+        print("The string cannot be broken down in words from the dictionary!")
+        return None
+    # TASK 5: walk whence back from the end, collecting word-start indices
+    word_positions = []
+    j = n
+    while j > 0:
+        j = whence[j]
+        word_positions.append(j)
+    word_positions.reverse()
+    return word_spaced(s, word_positions)   # helper: joins the pieces with spaces</code></pre>
+
+        <h4 class="mini"><span class="n">C ·</span> Subset sum — 2-D reachability + whence <span style="color:var(--dim);font-weight:500;font-size:12px">— DP</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2023-12-13</span> Does a subset of the strictly-positive integer array <b>v</b> sum exactly to <b>s</b>? Return its indices, or <span class="k">None</span>. Use <span class="k">m[ss,j]</span> = "is there a subset of <span class="k">v[0:j]</span> summing to ss?" and <span class="k">whence[ss,j]</span> = index of the last element of that subset.
+          <ol><li><b>Task 2/3:</b> init <span class="k">m</span> (False) &amp; <span class="k">whence</span> (−1); base case <span class="k">m[0,:]=True</span>.</li>
+          <li><b>Task 4/5:</b> compute <span class="k">rest = ss − v[j−1]</span>; when reachable, fill the row and set <span class="k">whence</span>.</li>
+          <li><b>Task 6/7:</b> answer is <span class="k">m[s,n]</span>; backtrack via <span class="k">whence</span>.</li></ol></div>
+        <pre><code class="py">def get_subset(v, s):
+    n = len(v)
+    # m[ss,j]     : is there a subset of v[0:j] that sums to ss?
+    # whence[ss,j]: index of the LAST element of that subset (-1 = none)
+    # TASK 2:
+    m = np.zeros((s+1, n+1), dtype=bool)     # initialized to False
+    whence = -np.ones((s+1, n+1), dtype=int) # initialized to -1 (sentinel)
+    # TASK 3:
+    m[0, :] = True  # if the sum is 0, we can always choose the empty set
+
+    # FORWARD PASS
+    for ss in range(1, s+1):        # over the values of the partial sums
+        for j in range(1, n+1):     # over the size of the sub-vectors v[0:j]
+            rest = ss - v[j-1]      # TASK 4
+            if rest < 0:
+                continue            # otherwise we index negative rows of m
+            if m[rest, j-1]:        # TASK 5: found a match...
+                m[ss, j:] = True            # ...all v[0:j1>=j] are good too
+                whence[ss, j:] = j-1        # ...last element of the subset is j-1
+                break                       # ...skip to the next row
+
+    # TASK 6: the bottom-right corner is the answer
+    if not m[s, n]:
+        return None
+
+    # BACKWARD PASS  (TASK 7)
+    inds = []
+    r = s
+    j = n
+    while whence[r, j] != -1:       # until we hit the sentinel value
+        j = whence[r, j]            # index of the previous element
+        r -= v[j]                   # reduce the sum by that element's value
+        inds.append(j)
+    inds.reverse()                  # sort the indices (nicer, not required)
+    return inds</code></pre>
+        <div class="note good"><span class="t">Read whence here</span>This is the clearest <span class="k">whence</span> in the whole course: <span class="k">whence[ss,j]</span> literally stores <i>which element</i> you last added. The backward loop peels elements off one at a time — jump to that index, subtract its value, repeat — until <span class="k">-1</span> says "empty set, done".</div>
+      </div>
+
+      <!-- SA -->
+      <div class="tabpane" id="pane-sa">
+        <div class="note"><span class="t">The contract</span>The <span class="k">SimAnn.py</span> engine is <b>given</b>. You implement a problem class with this exact interface — the engine calls these methods:
+        <pre style="margin-top:10px"><code class="py">class MyProblem:
+    def init_config(self):             # randomise the current config IN PLACE
+    def cost(self):                    # total cost of current config -> float
+    def propose_move(self):            # return a lightweight move descriptor
+    def compute_delta_cost(self, move) # cost change if move applied (must be FAST)
+    def accept_move(self, move):       # apply the move in place
+    def copy(self):  return deepcopy(self)
+    def display(self): ...             # optional plot</code></pre></div>
+
+        <h4 class="mini">The engine (given) — how the pieces get called</h4>
+        <pre><code class="py">def accept(delta_c, beta):
+    if delta_c <= 0:      return True          # improving move: always accept
+    if beta == np.inf:    return False         # frozen: reject any uphill move
+    return np.random.rand() < np.exp(-beta*delta_c)   # else accept with prob
+
+def simann(probl, anneal_steps=10, mcmc_steps=100, beta0=0.1, beta1=10.0):
+    betas = np.zeros(anneal_steps)
+    betas[:-1] = np.linspace(beta0, beta1, anneal_steps-1)
+    betas[-1]  = np.inf                        # last stage = pure greedy
+    probl.init_config(); c = probl.cost()
+    best, best_c = probl.copy(), c
+    for beta in betas:
+        for _ in range(mcmc_steps):
+            move = probl.propose_move()
+            dc   = probl.compute_delta_cost(move)
+            if accept(dc, beta):
+                probl.accept_move(move); c += dc
+                if c <= best_c: best, best_c = probl.copy(), c
+    return best</code></pre>
+
+        <h4 class="mini"><span class="n">A ·</span> Bipartite matching <span style="color:var(--dim);font-weight:500;font-size:12px">— SimAnn problem class</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2023-08-28</span> Two sets of <b>n</b> points, A and B, in the unit square. Match each A-point to a distinct B-point so the total matching distance is minimal. Fill the class methods:
+          <ol><li><b>Task 1:</b> check <span class="k">n</span> is a positive integer.</li>
+          <li><b>Task 2:</b> random coordinates for A and B.</li>
+          <li><b>Task 3.3:</b> the distance matrix in one line with broadcasting.</li>
+          <li><b>Task 4:</b> <span class="k">init_config</span> = random permutation.</li>
+          <li><b>Task 6/A.1:</b> <span class="k">cost</span> = sum of matched distances (one line).</li>
+          <li><b>Task 7:</b> propose two <b>distinct</b> A-points.</li>
+          <li><b>Task 8:</b> O(1) delta cost.</li></ol></div>
+        <pre><code class="py">def __init__(self, n, seed=None):
+    # TASK 1
+    if not (isinstance(n, int) and n > 0):
+        raise Exception("n must be a positive integer")
+    self.n = n
+    if seed is not None:
+        np.random.seed(seed)
+    # TASK 2: coordinates of the two point sets, uniform in [0,1)x[0,1)
+    Ax, Ay = np.random.rand(n), np.random.rand(n)
+    Bx, By = np.random.rand(n), np.random.rand(n)
+    self.Ax, self.Ay, self.Bx, self.By = Ax, Ay, Bx, By
+    # TASK 3.3: distance matrix in ONE line via broadcasting
+    self.dist = np.sqrt((Ax - np.reshape(Bx,(n,1)))**2 + (Ay - np.reshape(By,(n,1)))**2)
+    self.neighb = np.arange(n)
+    self.init_config()                             # TASK 4.2
+
+def init_config(self):
+    # TASK 4.1: neighb = a random permutation of the n indices
+    self.neighb[:] = np.random.permutation(self.n)
+
+def cost(self):
+    # TASK 6.1 / A.1: total matching cost in one line
+    return np.sum(self.dist[np.arange(self.n), self.neighb])
+
+def propose_move(self):
+    # TASK 7: pick two DISTINCT points in group A
+    n = self.n
+    j1 = np.random.randint(n)
+    j2 = (j1 + np.random.randint(1, n)) % n
+    return j1, j2
+
+def compute_delta_cost(self, move):
+    # TASK 8: only the two swapped pairs change -> O(1)
+    j1, j2 = move
+    d, nb = self.dist, self.neighb
+    delta_c = 0.
+    delta_c += d[j1, nb[j2]] + d[j2, nb[j1]]
+    delta_c -= d[j1, nb[j1]] + d[j2, nb[j2]]
+    return delta_c
+
+def accept_move(self, move):
+    j1, j2 = move
+    self.neighb[j1], self.neighb[j2] = self.neighb[j2], self.neighb[j1]
+
+def copy(self):
+    return deepcopy(self)</code></pre>
+
+        <h4 class="mini"><span class="n">B ·</span> Planar graph colouring <span style="color:var(--dim);font-weight:500;font-size:12px">— SimAnn problem class</span></h4>
+        <div class="task"><span class="lab">Task</span><span class="src">Exam 2024-08-28</span> <b>n</b> vertices on a grid, each joined to its <b>k</b> nearest neighbours. Colour them with <b>c</b> colours to minimise the number of edges whose endpoints share a colour.
+          <ol><li><b>Task 1:</b> check <span class="k">n</span> is a perfect square and <span class="k">c</span> is an integer in 2..5.</li>
+          <li><b>Task 2:</b> connect each vertex to its <b>k nearest neighbours</b> (via <span class="k">argsort</span>).</li>
+          <li><b>Task 4:</b> <span class="k">init_config</span> colours at random.</li>
+          <li><b>Task 6:</b> delta cost = conflicts <b>gained − lost</b> among the recoloured vertex's neighbours.</li></ol></div>
+        <pre><code class="py">def __init__(self, n, c=3, sigma=0.1, seed=None):
+    # TASK 1: argument checks
+    if not (isinstance(n, int) and n > 0 and int(np.sqrt(n)) == np.sqrt(n)):
+        raise Exception("n must be an integer square")
+    if not (c > 1 and c <= 5):
+        raise Exception("c must be an integer between 2 and 5")
+    # ... (build vertex coordinates x, y and the distance matrix `dist`) ...
+
+    # TASK 2: connect each node to its k nearest neighbours
+    k = 3
+    for i in range(n):
+        closest = np.argsort(dist[i,:])       # indices sorted by distance
+        for j in closest[1:k+1]:              # skip closest[0] == itself
+            if not (j in neighbors[i]): neighbors[i].append(j)
+            if not (i in neighbors[j]): neighbors[j].append(i)
+    self.neighbors = neighbors
+    self.colors = np.zeros(n, dtype=int)
+
+def init_config(self):
+    # TASK 4: colour every vertex uniformly at random
+    self.colors[:] = np.random.choice(self.c, self.n)
+
+def cost(self):
+    cost = 0.0
+    for i in range(self.n):
+        col_i = self.colors[i]
+        for j in self.neighbors[i]:
+            cost += (self.colors[j] == col_i)
+    return cost / 2                           # each edge counted twice
+
+def propose_move(self):
+    i = np.random.randint(self.n)
+    new_col = (self.colors[i] + np.random.randint(1, self.c)) % self.c  # a DIFFERENT colour
+    return i, new_col
+
+def compute_delta_cost(self, move):
+    # TASK 6: conflicts gained - lost among vertex i's neighbours
+    i, new_col = move
+    old_col = self.colors[i]
+    delta_c = 0.0
+    for j in self.neighbors[i]:
+        delta_c += (self.colors[j] == new_col)
+        delta_c -= (self.colors[j] == old_col)
+    return delta_c
+
+def accept_move(self, move):
+    i, new_col = move
+    self.colors[i] = new_col</code></pre>
+        <div class="note warn"><span class="t">Delta-cost is everything</span>Never recompute the full cost inside the MCMC loop. <span class="k">compute_delta_cost</span> must only touch what the move changes — the swap's 4 edges, the recoloured vertex's neighbours. Get this <b>O(1)</b> and SA flies; recompute the whole cost and it crawls.</div>
+      </div>
+    </section>
+
+    <!-- ===== SOLVED EXAMS ===== -->
+    <section id="exams">
+      <div class="sec-head"><span class="tag">Resources</span></div>
+      <h2 class="sec-title">Solved past exams → which pattern</h2>
+      <p class="sub">Your archive of solved exams, mapped to the skeleton each one drills. Use the right column to pick a mock that targets your weak spot. Files live in <code class="inline">Downloads\Previous_exams_SOLVED.zip</code>.</p>
+      <div style="overflow-x:auto">
+      <table class="rtable">
+        <thead><tr><th>Exam</th><th>File 2 problem</th><th>Pattern to practise</th></tr></thead>
+        <tbody>
+          <tr><td><b>2022-12-14</b></td><td>Word break + fit trajectory</td><td><span class="type dp">DP strings</span> forward/backward with <span class="k">whence</span>, string slicing, faster-version bonus</td></tr>
+          <tr><td><b>2023-07-04</b></td><td>Sequence alignment · parenthesization</td><td><span class="type dp">DP</span> 2-D tables, top-down memoization, split points</td></tr>
+          <tr><td><b>2023-12-13</b></td><td>Subset sum</td><td><span class="type dp">DP reachability</span> 2-D boolean <span class="k">m</span> table + <span class="k">whence</span> backtrack</td></tr>
+          <tr><td><b>2023-08-28</b></td><td>Bipartite matching</td><td><span class="type sa">SimAnn</span> permutation config, swap move, O(1) delta cost</td></tr>
+          <tr><td><b>2024-01-24</b></td><td>K-medoids clustering</td><td><span class="type sa">SimAnn</span> centroid move, <span class="k">argmin</span> assignment, distance matrix</td></tr>
+          <tr><td><b>2024-07-02</b></td><td>Optimal BST</td><td><span class="type dp">DP</span> tree cost + <span class="type op">optim</span> multi-restart cost function</td></tr>
+          <tr><td><b>2024-08-28</b></td><td>Planar graph colouring</td><td><span class="type sa">SimAnn</span> recolour move, neighbour conflicts, kNN graph via <span class="k">argsort</span></td></tr>
+          <tr><td><b>2025-08-27</b></td><td>Coin change</td><td><span class="type dp">DP</span> min-coins tabulation + <span class="type op">optim</span> finite differences</td></tr>
+          <tr><td><b>2025-12-16</b></td><td>Platform / energy jumps</td><td><span class="type dp">DP</span> reachability with energy, path reconstruction, vectorised variant</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note good" style="margin-top:18px"><span class="t">How to mock</span>Open the unsolved copy, set a 2-hour timer, and solve <span class="k">optim.py</span> + File 2 without looking. Only then diff against the <span class="k">_SOLVED</span> version. The gap you find <b>is</b> your revision list — bring it back to <a href="#patterns">Code Patterns</a>.</div>
+    </section>
+
+    <p style="text-align:center;color:var(--dim);font-size:12.5px;margin-top:40px">Built from your solved exams &amp; the course overview · everything here runs offline · good luck 🍀</p>
+  </main>
+</div>
+
+<script>
+/* ---------------- Data: the 18 theory questions ---------------- */
+const QA = [
+ // BST
+ {c:"bst", q:"What is the defining invariant of a Binary Search Tree, and how does search work?",
+  a:"<p>The invariant is <b>Left &lt; Node &lt; Right</b>: every key in a node's left subtree is smaller than the node, every key in the right subtree is larger.</p><p>Search is <b>not</b> automatic — you traverse. Compare the target key with the current node: if equal, found; if smaller, go left; if larger, go right; if you reach <b>None</b>, the key is absent. This divide-and-conquer traversal costs <b>O(h)</b> where h is the tree height.</p>"},
+ {c:"bst", q:"How do you find the minimum of a BST (or a subtree)? When does it take the fewest operations?",
+  a:"<p>Follow left-child pointers from the (sub)tree root until <b>node.left is None</b> — that node holds the minimum.</p><p>The <b>minimum number of operations</b> happens when the subtree root has <b>no left child</b>: it is itself the minimum, found in <b>O(1)</b>.</p>"},
+ {c:"bst", q:"Explain BST deletion. Which case needs the fewest operations?",
+  a:"<p>Three cases:</p><p><b>1 · Leaf</b> (no children) — just remove the parent's reference to it. This is the <b>best case</b>, O(1) — the answer to \"least amount of operations\".</p><p><b>2 · One child</b> — splice the node out: connect its parent directly to its single child.</p><p><b>3 · Two children</b> — the complex case. Find the <b>successor</b> (the minimum of the right subtree), copy its value into the node, then delete the successor (which has at most one child).</p>"},
+ {c:"bst", q:"What is the transplant() helper and why use it instead of setting pointers manually?",
+  a:"<p><b>transplant(u, v)</b> replaces the subtree rooted at <b>u</b> with the subtree rooted at <b>v</b>. It handles the messy pointer bookkeeping: checking whether u was its parent's left or right child, updating that link, and setting <b>v.parent = u.parent</b> (including the case where u was the root).</p><p>Doing it by hand — e.g. <code class='inline'>u.parent.left = v</code> — is risky: you might forget to update <b>v.parent</b>, or mishandle the root, leaving the tree's parent pointers broken and inconsistent.</p>"},
+ {c:"bst", q:"BST vs a plain list — what do you gain, what do you trade, and when is it worth it?",
+  a:"<p><b>Gain:</b> search, insert, delete and successor/predecessor are <b>O(h)</b>. If the tree is balanced (h ≈ log n) that is vastly faster than a list's O(n).</p><p><b>Trade-off:</b> overhead of storing three pointers per node (left, right, parent), more complex code, and slower linear iteration than a contiguous array.</p><p><b>Worth it only</b> when you need frequent lookups/insertions <b>and</b> order-based operations. For static data, a sorted array with binary search is leaner (less memory, better cache behaviour).</p>"},
+ // OPTIMIZATION
+ {c:"opt", q:"Why is scipy.optimize.minimize faster than the gradient descent we wrote?",
+  a:"<p>Our gradient descent is <b>first-order</b>: it only uses the gradient and takes fixed-size steps, so it zig-zags in narrow valleys.</p><p><b>minimize</b> defaults to a quasi-Newton method (e.g. BFGS). It is faster for two reasons: <b>(1) curvature</b> — it approximates the Hessian (the \"bowl\" shape) and aims steps toward the bottom; <b>(2) line search</b> — it computes an adaptive step size rather than a fixed learning rate.</p>"},
+ {c:"opt", q:"What condition characterises a local minimum, and how do first-order methods exploit it?",
+  a:"<p>At a local minimum the gradient vanishes: <b>∇f(x*) = 0</b>.</p><p>First-order methods move in the direction of steepest descent, <b>p = −∇f(x)</b>, which guarantees the descent condition ⟨∇f, p⟩ &lt; 0. As x approaches the minimum the gradient shrinks, so the updates shrink too; the algorithm <b>stops when the gradient norm is close to zero</b>, ‖∇f‖ &lt; ε.</p>"},
+ {c:"opt", q:"Why is there no universal temperature scale in Simulated Annealing? How do you pick β?",
+  a:"<p>Because \"energy\" (the cost) is measured in <b>problem-specific units</b> — distances, conflicts, money — so the magnitude of Δc differs per problem. A temperature that is \"hot\" for one problem is \"cold\" for another.</p><p>You find a good <b>β = 1/T</b> by <b>trial and error</b>: start with β small (hot, high acceptance, lots of exploration) and increase it toward β large (cold, low acceptance, greedy). Watch the acceptance rate to tune it.</p>"},
+ {c:"opt", q:"How do high vs low temperature change the MCMC moves in SA?",
+  a:"<p><b>High temperature (small β):</b> uphill (cost-increasing) moves are accepted easily, since <code class='inline'>exp(−βΔc)</code> stays near 1. The chain <b>explores</b> the whole space and escapes local minima.</p><p><b>Low temperature (large β):</b> uphill moves are almost always rejected. The chain behaves like <b>greedy descent</b> — pure exploitation. In the limit β → ∞ it is exactly greedy search.</p>"},
+ {c:"opt", q:"What is detailed balance and what does it guarantee?",
+  a:"<p>Detailed balance is the condition <b>π(x)·P(x→y) = π(y)·P(y→x)</b>: at equilibrium the probability flow from x to y equals the flow back from y to x.</p><p>It <b>guarantees</b> that π is the stationary (invariant) distribution of the Markov chain — so the chain converges to the target distribution (the Boltzmann distribution in SA). Dividing the two sides yields the Metropolis acceptance ratio <code class='inline'>min(1, π(y)/π(x))</code>, which needs no normalisation constant.</p>"},
+ // DP
+ {c:"dp", q:"What two properties must a problem have for Dynamic Programming to apply?",
+  a:"<p><b>1 · Optimal substructure</b> — an optimal solution to the whole problem is built from optimal solutions to its subproblems.</p><p><b>2 · Overlapping subproblems</b> — the same smaller subproblems are solved repeatedly, so storing (memoising) their results avoids redundant recomputation.</p>"},
+ {c:"dp", q:"Top-down vs bottom-up DP — how do they differ and what are the trade-offs?",
+  a:"<p><b>Top-down (memoization):</b> recursive, starts from the full problem and recurses into smaller ones, caching results in a dict/table. It only solves the subproblems actually needed and is often more natural to write.</p><p><b>Bottom-up (tabulation):</b> iterative, fills a table from the smallest subproblems upward. No recursion/function-call overhead, efficient memory access, and the <b>complexity is more apparent</b> (the loop bounds show it directly). Generally preferred.</p>"},
+ {c:"dp", q:"Can DP loops always be vectorized? Why or why not?",
+  a:"<p><b>Not always.</b> DP loops often carry a <b>data dependency</b>: computing <code class='inline'>dp[j]</code> requires values like <code class='inline'>dp[j-1]</code> that were produced in the immediately preceding iteration. That sequential dependency blocks parallel/vectorized execution.</p><p>The <b>inner</b> loop over candidate transitions can sometimes be vectorized (mask + max), but the <b>outer</b> loop over subproblem size generally cannot.</p>"},
+ {c:"dp", q:"Can two correct DP implementations return different solutions? Can DP ever be sub-optimal?",
+  a:"<p><b>Different solutions — yes</b>, when there are <b>ties</b>: several distinct configurations achieve the same optimal cost. Different tie-breaking (e.g. which predecessor you store) yields different but equally optimal answers.</p><p><b>Sub-optimal — no.</b> If the principle of optimality holds and the recursion is correct, DP returns a <b>global</b> optimum by construction. If it looks sub-optimal, the implementation is wrong.</p>"},
+ // NUMPY
+ {c:"np", q:"Python list vs NumPy ndarray — how do they differ in memory and type, and what's the trade-off?",
+  a:"<p><b>Python list:</b> stores <b>references (pointers)</b> to full Python objects scattered in memory. It can hold mixed types, but every element carries object overhead and access causes cache misses.</p><p><b>ndarray:</b> stores <b>raw data packed contiguously</b> (a C-style block) with one fixed dtype.</p><p><b>Trade-off:</b> the array loses flexibility (all elements one type) but gains speed (CPU cache hits, SIMD vectorization) and memory efficiency (no per-element object overhead).</p>"},
+ {c:"np", q:"What is the difference between a view and a copy in NumPy? What creates each?",
+  a:"<p><b>View</b> — e.g. <code class='inline'>z = x[::2]</code> (basic slicing). It is a window into the <b>same</b> memory buffer; no data is duplicated. Modifying z <b>modifies x</b>. Check with <code class='inline'>z.base is x</code> → True.</p><p><b>Copy</b> — e.g. <code class='inline'>y = x[[1,3]]</code> (\"fancy\"/integer-array indexing). It duplicates the data into a new array; modifying y does <b>not</b> affect x.</p>"},
+ {c:"np", q:"Given y = x[[1, 3]] and z = x[::2], what is the difference between y and z?",
+  a:"<p><b>z is a view</b> (produced by slicing) — it shares memory with x, so writing to z also changes x, and <code class='inline'>z.base is x</code> is True.</p><p><b>y is a copy</b> (produced by fancy indexing with a list of indices) — it is an independent array, so writing to y leaves x unchanged.</p><p>This exact contrast is the classic exam question.</p>"},
+ {c:"np", q:"What is a closure, and why is it useful when calling minimize?",
+  a:"<p>A <b>closure</b> is a function that \"remembers\" variables from its enclosing scope even after that scope has finished executing.</p><p>It's useful for building custom cost functions for <code class='inline'>minimize</code>: you <b>freeze</b> extra parameters (data like <code class='inline'>x_obs</code>, or a coupling J) inside the function so the optimiser sees a clean one-argument function of x. The quickest way to create one on the fly is a <code class='inline'>lambda</code>: <code class='inline'>minimize(lambda x: f(x, J), x0)</code>.</p>"},
+];
+
+/* ---------------- Render Q&A ---------------- */
+const catName = {bst:"BST", opt:"Optim", dp:"DP", np:"NumPy"};
+const list = document.getElementById('qaList');
+const KEY = 'cp_reviewed_v2';
+let done = JSON.parse(localStorage.getItem(KEY) || '[]');
+
+function render(){
+  list.innerHTML = '';
+  QA.forEach((item, i) => {
+    const isDone = done.includes(i);
+    const el = document.createElement('div');
+    el.className = 'qa' + (isDone ? ' done' : '');
+    el.dataset.cat = item.c;
+    el.dataset.text = (item.q + ' ' + item.a).toLowerCase();
+    el.innerHTML = `
+      <div class="qa-q">
+        <div class="num">${i+1}</div>
+        <div class="qt">${item.q}</div>
+        <span class="cat ${item.c}">${catName[item.c]}</span>
+        <span class="chev">▶</span>
+      </div>
+      <div class="qa-a"><div class="qa-a-in">${item.a}
+        <div class="qa-mark">${isDone ? '✓ reviewed' : '○ mark reviewed'}</div>
+      </div></div>`;
+    // toggle open
+    el.querySelector('.qa-q').addEventListener('click', () => {
+      const open = el.classList.toggle('open');
+      const a = el.querySelector('.qa-a');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+    });
+    // mark reviewed
+    el.querySelector('.qa-mark').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if(done.includes(i)) done = done.filter(x => x !== i);
+      else done.push(i);
+      localStorage.setItem(KEY, JSON.stringify(done));
+      render(); updateProgress();
+    });
+    list.appendChild(el);
+  });
+  applyFilter();
+}
+function updateProgress(){
+  const n = done.length, pct = Math.round(n/QA.length*100);
+  document.getElementById('progCount').textContent = n;
+  document.getElementById('pringTxt').textContent = pct + '%';
+  document.getElementById('pring').style.setProperty('--p', pct);
+}
+let curFilter = 'all';
+function applyFilter(){
+  const q = (document.getElementById('qsearch').value || '').toLowerCase();
+  document.querySelectorAll('.qa').forEach(el => {
+    const okCat = curFilter === 'all' || el.dataset.cat === curFilter;
+    const okTxt = !q || el.dataset.text.includes(q);
+    el.style.display = (okCat && okTxt) ? '' : 'none';
+  });
+}
+document.getElementById('qsearch').addEventListener('input', applyFilter);
+document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  ch.classList.add('on'); curFilter = ch.dataset.f; applyFilter();
+}));
+document.getElementById('progReset').addEventListener('click', () => {
+  if(confirm('Reset your reviewed-question progress?')){ done = []; localStorage.setItem(KEY,'[]'); render(); updateProgress(); }
+});
+render(); updateProgress();
+
+/* ---------------- Tabs ---------------- */
+document.querySelectorAll('#patTabs .tab').forEach(tab => tab.addEventListener('click', () => {
+  document.querySelectorAll('#patTabs .tab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.tabpane').forEach(p => p.classList.remove('on'));
+  tab.classList.add('on');
+  document.getElementById('pane-' + tab.dataset.t).classList.add('on');
+}));
+
+/* ---------------- Page router (each nav item = its own page) ---------------- */
+const navLinks = [...document.querySelectorAll('#nav a')];
+const pages = [...document.querySelectorAll('.main > section')];
+function showPage(hash){
+  const target = hash && document.querySelector(hash);
+  const id = (target && target.matches('.main > section')) ? hash : '#home';
+  pages.forEach(s => { s.style.display = ('#' + s.id === id) ? '' : 'none'; });
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+  document.getElementById('sidebar')?.classList.remove('show');
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => showPage(location.hash));
+showPage(location.hash);
+
+/* ---------------- Theme toggle ---------------- */
+const root = document.documentElement;
+const tKey = 'cp_theme';
+function setTheme(t){
+  root.setAttribute('data-theme', t);
+  document.getElementById('themeIcon').textContent = t === 'light' ? '☀' : '☾';
+  document.getElementById('themeTxt').textContent  = t === 'light' ? 'Light' : 'Dark';
+  localStorage.setItem(tKey, t);
+}
+setTheme(localStorage.getItem(tKey) || 'dark');
+document.getElementById('themeBtn').addEventListener('click', () =>
+  setTheme(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+
+/* ---------------- Mobile sidebar ---------------- */
+const sb = document.getElementById('sidebar');
+document.getElementById('burger')?.addEventListener('click', () => sb.classList.toggle('show'));
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => sb.classList.remove('show')));
+
+/* ---------------- Lightweight Python highlighter ---------------- */
+const KW = new Set("def return for in if else elif while break continue import from as class None True False and or not is lambda pass raise with yield global".split(" "));
+const BI = new Set("np range len max min sum abs print isinstance set list dict enumerate sorted zip deepcopy minimize".split(" "));
+document.querySelectorAll('code.py').forEach(block => {
+  const src = block.textContent;
+  let out = '';
+  src.split('\n').forEach((line, li) => {
+    if(li) out += '\n';
+    const hash = line.indexOf('#');
+    // crude but safe: only treat # as comment when not inside quotes
+    let code = line, com = '';
+    if(hash >= 0){
+      const before = line.slice(0, hash);
+      const dq = (before.match(/"/g)||[]).length, sq = (before.match(/'/g)||[]).length;
+      if(dq % 2 === 0 && sq % 2 === 0){ code = line.slice(0, hash); com = line.slice(hash); }
+    }
+    // tokenise the code part
+    code = code.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    code = code.replace(/(".*?"|'.*?')/g, m => `<span class="tok-str">${m}</span>`);
+    code = code.replace(/\b(\d+\.?\d*)\b/g, '<span class="tok-num">$1</span>');
+    code = code.replace(/\b([A-Za-z_][A-Za-z0-9_]*)\b/g, (m) => {
+      if(KW.has(m)) return `<span class="tok-kw">${m}</span>`;
+      if(BI.has(m)) return `<span class="tok-bi">${m}</span>`;
+      return m;
+    });
+    // function name after def
+    code = code.replace(/(<span class="tok-kw">def<\/span>)\s+([A-Za-z_]\w*)/,
+      '$1 <span class="tok-def">$2</span>');
+    out += code + (com ? `<span class="tok-com">${com.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>` : '');
+  });
+  block.innerHTML = out;
+});
+
+/* ---------------- Copy buttons ---------------- */
+document.querySelectorAll('pre').forEach(pre => {
+  const btn = document.createElement('button');
+  btn.className = 'copy'; btn.textContent = 'copy';
+  btn.addEventListener('click', () => {
+    navigator.clipboard.writeText(pre.querySelector('code').textContent);
+    btn.textContent = 'copied ✓'; setTimeout(() => btn.textContent = 'copy', 1200);
+  });
+  pre.appendChild(btn);
+});
+</script>
+</body>
+</html>
